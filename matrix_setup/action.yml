@@ -31,6 +31,7 @@ runs:
       ref: feature/vcpkg_artifactory
       path: matrix
       fetch-depth: 1
+      persist-credentials: false
 
   # By providing a list of matrix ids either via an environment variable MATRIX_IDS
   # or via the input, we can select a subset of the matrix files to be used. 

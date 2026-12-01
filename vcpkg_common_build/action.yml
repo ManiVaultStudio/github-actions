@@ -138,7 +138,7 @@ runs:
           echo "Using cache: $env:VCPKG_BINARY_SOURCES"
           $buildDir = Join-Path "${{ github.workspace }}" "build"
           $installDir = Join-Path $buildDir "install"
-          echo "Processing $env:GITHUB_REPOSITORY"
+          echo "Processing $env:GITHUB_REPOSITORY with preset ${{ inputs.vcpkg-preset }} to build in $buildDir and install in $installDir"
           $sevenZip = (Get-Command 7z).Source
           echo "7z at $sevenZip"
           $env:SEVEN_ZIP_EXECUTABLE = $sevenZip
@@ -148,6 +148,7 @@ runs:
           } else {
             $projectInclude = ""
           }
+          Write-Host "cwd=$(Get-Location) GITHUB_WORKSPACE=$env:GITHUB_WORKSPACE github.workspace=${{ github.workspace }}"
           cmake --preset ${{ inputs.vcpkg-preset }} -S . -B $buildDir "-DMV_INSTALL_DIR=$installDir" -DCMAKE_BUILD_TYPE=Release "$projectInclude"
    
       - name: Upload vcpkg install log on failure

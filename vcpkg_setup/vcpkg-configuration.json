@@ -2,15 +2,15 @@
   "default-registry": {
     "kind": "git",
     "repository": "https://github.com/microsoft/vcpkg",
-    "baseline": "56bb2411609227288b70117ead2c47585ba07713",
-    "$comment": "baseline => registry tag 2026.04.27"
+    "baseline": "9eec002df1cd109f8f104cd966a763daf9751489",
+    "$comment": "baseline => registry tag 2026.10.16"
   },
   "registries": [
     {
       "kind": "git",
       "repository": "https://github.com/ManiVaultStudio/vcpkg-registry-external",
-      "baseline": "5ff08829bec351da50c8e88f6ccd462e22dd86a5",
-      "packages": ["biovault-bfloat16", "qt6", "freeimage"]
+      "baseline": "2454ce124a395eea09677e6a10df97fbf6dd15fa",
+      "packages": ["biovault-bfloat16", "qt6", "freeimage", "hdf5"]
     }
   ],
   "overlay-ports": [

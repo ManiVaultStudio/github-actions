@@ -9,7 +9,7 @@
     {
       "kind": "git",
       "repository": "https://github.com/ManiVaultStudio/vcpkg-registry-external",
-      "baseline": "2454ce124a395eea09677e6a10df97fbf6dd15fa",
+      "baseline": "404fed179c6f107d97bf9dc0c172023e3b6ccada",
       "packages": ["biovault-bfloat16", "qt6", "freeimage", "hdf5"]
     }
   ],

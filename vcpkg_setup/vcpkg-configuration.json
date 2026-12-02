@@ -8,8 +8,8 @@
   "registries": [
     {
       "kind": "git",
-      "repository": "https://github.com/ManiVaultStudio/vcpkg-registry-external",
-      "baseline": "636689e2abab8ae5c44c661a7cb151bd42083953",
+      "repository": "https://github.com/ManiVaultStudio/mv-vcpkg-registry",
+      "baseline": "ae951e10c7346153487bf8f1e58d35f8e7f6a982",
       "packages": ["biovault-bfloat16", "qt6", "freeimage", "hdf5"]
     }
   ],

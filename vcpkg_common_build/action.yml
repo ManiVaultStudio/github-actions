@@ -175,3 +175,10 @@ runs:
         with:
           name: compiler-logs
           path: build_log.txt
+
+      - name: No erase on act success
+        shell: pwsh
+        if: success() AND ${{ env.ACT }}
+        run: |
+          echo "ACT BUILD SUCCEEDED - the error to prevent erasing the build dir"
+          exit -1

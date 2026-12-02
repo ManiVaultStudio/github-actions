@@ -177,5 +177,11 @@ runs:
           path: build_log.txt
 
       - name: No erase on act success
+        shell: pwsh
         if: success() AND ${{ env.ACT }}
-        uses: action-pack/cancel@v1
+        run: |
+          echo "****************************************************************"
+          echo "ACT BUILD SUCCEEDED "
+          echo "aborting to preserve build dir"
+          echo "****************************************************************"
+          exit -1

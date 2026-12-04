@@ -178,7 +178,7 @@ runs:
 
       - name: No erase on act success
         shell: pwsh
-        if: success() AND ${{ env.ACT }}
+        if: success() && env.ACT
         run: |
           echo "****************************************************************"
           echo "ACT BUILD SUCCEEDED "

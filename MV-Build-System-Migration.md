@@ -20,6 +20,8 @@ Sections will be added as needed.
 
 ### Dependency management
 
+Purpose: dependency management refers to binary and source compile time dependencies neede to build core or a plugin.
+
 #### In the `conan system`
 
 Dependencies were added using two techniques - conan or FetchContent. Previous use of submodules was deprecated in favour of one of these.
@@ -52,9 +54,22 @@ Dependency versions either
 
 1. CI and desktop: dependencies .toml (name t.b.d.)
 
-#### Runtime dependency information
+
+### Plugin runtime information
+
+Purpose: information needed for the runtime identification and safe loading of a plugin. Information specfies
 
 ##### In the `conan system`
+
+1. Where in the menu system the plugin should be added
+2. Runtime dependencies - other plugins
+3. Compatible core versions- one of
+
+##### In the `vcpkg system`
+
+1. Where in the menu system the plugin should be added
+2. Runtime dependencies - other plugins
+3. Compatible core versions - one or more
 
 
 

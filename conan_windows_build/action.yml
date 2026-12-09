@@ -129,7 +129,7 @@ runs:
       shell: bash
       run: |
         set -euo pipefail
-        curl -sSfL https://sentry.io/get-cli/ | bash
+        curl -sSfL https://sentry.io/get-cli/ | SENTRY_CLI_VERSION=3 bash
     
         if [ -x "/usr/local/bin/sentry-cli" ]; then
           echo "/usr/local/bin" >> "$GITHUB_PATH"

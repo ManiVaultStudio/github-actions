@@ -37,22 +37,23 @@ With vcpkg the options are simpler. The goal is to handle everythin via vcp as t
 consitency but FetchContent/CPM CMake techniques are still supported for flexibility (requires a special vcpkg setting)
 
 1.
-  a. For CI and desktop: 3rd-party packages from the microsoft vcpkg registry
-  b. For CI and desktop: 3rd-party packages (not supplied by microsoft) from the ManiVault own registry
+    a. For CI and desktop: 3rd-party packages from the microsoft vcpkg registry
+    b. For CI and desktop: 3rd-party packages (not supplied by microsoft) from the ManiVault own registry
 2. For CI and desktop: ManiVault core and core-extensions (i.e. data plugins) supplied using vcpkg overlays
-3. For CI and Desktop: Using FetchContent of CPM in CMake. Prefer to add these to the ManiVault registry in 1b.
+3. For CI and Desktop: Using FetchContent of CPM in CMake. *Prefer* to add these to the ManiVault registry in 1.b.
 
-#### Build dependency information
+#### Internal ManiVault build dependency information
+
+On the desktop (i.e. DevBundle system) all ManiVault internal dependencies for a configuration are handled by the contents of the bundle. However 3-party dependencies still rely on one of the following;
 
 ##### In the `conan system`
 
 Dependency versions either 
-1. CI and desktop: In the CMake file
-2. CI only: In the conanfile (in the case of data plugins) or derived from the branch name using rules-support
+1. CI only: ManiVault dependencies in the conanfile (in the case of data plugins) or derived from the branch name using rules-support
 
 ##### In the `vcpkg system`
 
-1. CI and desktop: dependencies .toml (name t.b.d.)
+1. CI and desktop: dependencies in a .toml (name t.b.d.)
 
 
 ### Plugin runtime information
@@ -70,6 +71,8 @@ Purpose: information needed for the runtime identification and safe loading of a
 1. Where in the menu system the plugin should be added
 2. Runtime dependencies - other plugins
 3. Compatible core versions - one or more
+
+Note. the build version of core is not necessarily the same as supported versions of the core (? correct ?) so these should be maintained separately.
 
 
 

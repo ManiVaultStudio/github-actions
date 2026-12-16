@@ -65,6 +65,8 @@ runs:
           Add-Content -Path $env:GITHUB_ENV -Value "PYTHON3_EXECUTABLE=$python"
           echo ${{ github.workspace }}\.vcpkg\ >> $env:GITHUB_PATH
           echo "VCPKG_FEATURE_FLAGS=registries" >> $env:GITHUB_ENV
+          $test_workdir = Join-Path ${{ github.workspace }} test registry-tester
+          Add-Content -Path $env:GITHUB_ENV -Value "TEST_WORKDIR=$test_workdir"
 # $config_path = Join-Path ${{ github.workspace }} test registry-tester vcpkg-configuration.json
 # echo "VCPKG_CONFIG_FILE=$config-path" >> $env:GITHUB_ENV
 # $test_workdir = Join-Path ${{ github.workspace }} test registry-tester
@@ -132,6 +134,7 @@ runs:
         shell: pwsh
         env:
           VCPKG_KEEP_ENV_VARS: "PYTHON3_EXECUTABLE;SEVEN_ZIP_EXECUTABLE"
+          VCPKG_BINARY_SOURCES: "clear;http,${{ inputs.vcpkg-artifactory-url }}/{name}/{version}/{triplet}/{sha},readwrite,Authorization: Bearer ${{ inputs.vcpkg-artifactory-token }}" 
           VCPKG_FEATURE_FLAGS: "versions,registries"
         run: |
           $env:VCPKG_BINARY_SOURCES = if ($env:VCPKG_CACHE_STRING) { $env:VCPKG_CACHE_STRING } else { $env:VCPKG_BINARY_SOURCES }
@@ -139,6 +142,7 @@ runs:
           $buildDir = Join-Path "${{ github.workspace }}" "build"
           $installDir = Join-Path $buildDir "install"
           echo "Processing $env:GITHUB_REPOSITORY with preset ${{ inputs.vcpkg-preset }} to build in $buildDir and install in $installDir"
+          Set-Location "$env:TEST_WORKDIR"
           $sevenZip = (Get-Command 7z).Source
           echo "7z at $sevenZip"
           $env:SEVEN_ZIP_EXECUTABLE = $sevenZip

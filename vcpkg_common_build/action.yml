@@ -65,8 +65,8 @@ runs:
           Add-Content -Path $env:GITHUB_ENV -Value "PYTHON3_EXECUTABLE=$python"
           echo ${{ github.workspace }}\.vcpkg\ >> $env:GITHUB_PATH
           echo "VCPKG_FEATURE_FLAGS=registries" >> $env:GITHUB_ENV
-          $test_workdir = Join-Path ${{ github.workspace }} test registry-tester
-          Add-Content -Path $env:GITHUB_ENV -Value "TEST_WORKDIR=$test_workdir"
+#         $test_workdir = Join-Path ${{ github.workspace }} test registry-tester
+#          Add-Content -Path $env:GITHUB_ENV -Value "TEST_WORKDIR=$test_workdir"
 # $config_path = Join-Path ${{ github.workspace }} test registry-tester vcpkg-configuration.json
 # echo "VCPKG_CONFIG_FILE=$config-path" >> $env:GITHUB_ENV
 # $test_workdir = Join-Path ${{ github.workspace }} test registry-tester
@@ -142,7 +142,6 @@ runs:
           $buildDir = Join-Path "." "build"
           $installDir = Join-Path $buildDir "install"
           echo "Processing $env:GITHUB_REPOSITORY with preset ${{ inputs.vcpkg-preset }} to build in $buildDir and install in $installDir"
-          Set-Location "$env:TEST_WORKDIR"
           $sevenZip = (Get-Command 7z).Source
           echo "7z at $sevenZip"
           $env:SEVEN_ZIP_EXECUTABLE = $sevenZip

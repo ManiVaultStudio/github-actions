@@ -139,7 +139,7 @@ runs:
         run: |
           $env:VCPKG_BINARY_SOURCES = if ($env:VCPKG_CACHE_STRING) { $env:VCPKG_CACHE_STRING } else { $env:VCPKG_BINARY_SOURCES }
           echo "Using cache: $env:VCPKG_BINARY_SOURCES"
-          $buildDir = Join-Path "${{ github.workspace }}" "build"
+          $buildDir = Join-Path "." "build"
           $installDir = Join-Path $buildDir "install"
           echo "Processing $env:GITHUB_REPOSITORY with preset ${{ inputs.vcpkg-preset }} to build in $buildDir and install in $installDir"
           Set-Location "$env:TEST_WORKDIR"

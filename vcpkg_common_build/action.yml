@@ -153,7 +153,19 @@ runs:
           }
           Write-Host "cwd=$(Get-Location) GITHUB_WORKSPACE=$env:GITHUB_WORKSPACE github.workspace=${{ github.workspace }}"
           cmake --preset ${{ inputs.vcpkg-preset }} -S . -B $buildDir "-DMV_INSTALL_DIR=$installDir" -DCMAKE_BUILD_TYPE=Release "$projectInclude"
-   
+
+      - name: Dump vcpkg config logs on failure
+        if: failure()
+        shell: pwsh
+        run: |
+          Get-ChildItem "$env:GITHUB_WORKSPACE" -Recurse -Filter *.log |
+            ForEach-Object {
+              $port   = $_.Directory.Name 
+              Write-Host "::group::$port - $($_.Name)"
+              Get-Content $_.FullName
+              Write-Host "::endgroup::"
+            }
+
       - name: Upload vcpkg install log on failure
         if: failure()
         uses: actions/upload-artifact@v4

@@ -158,13 +158,32 @@ runs:
         if: failure()
         shell: pwsh
         run: |
-          Get-ChildItem "$env:GITHUB_WORKSPACE" -Recurse -Filter *.log |
-            ForEach-Object {
-              $port   = $_.Directory.Name 
-              Write-Host "::group::$port - $($_.Name)"
-              Get-Content $_.FullName
-              Write-Host "::endgroup::"
-            }
+          Get-ChildItem -Path $env:GITHUB_WORKSPACE -Recurse -Filter 'error-logs-x64-windows-release.txt' -ErrorAction SilentlyContinue |
+          ForEach-Object {
+              $errorListFile = $_.FullName
+              Write-Host "=== Error list file: $errorListFile ==="
+
+              Get-Content -Path $errorListFile |
+              Where-Object { $_.Trim() -ne '' } |
+              ForEach-Object {
+                  $errorFile = $_.Trim()
+                  if (Test-Path -LiteralPath $errorFile) {
+                      Write-Host "::group:: $errorFile ---"
+                      Get-Content -LiteralPath $errorFile
+                      Write-Host "::endgroup::"
+                  } else {
+                      Write-Host "!! Listed file not found: $errorFile"
+                  }
+              }
+          }
+
+# Get-ChildItem "$env:GITHUB_WORKSPACE" -Recurse -Filter *.log |
+#   ForEach-Object {
+#     $port   = $_.Directory.Name 
+#     Write-Host "::group::$port - $($_.Name)"
+#     Get-Content $_.FullName
+#     Write-Host "::endgroup::"
+#   }
 
       - name: Upload vcpkg install log on failure
         if: failure()

@@ -9,7 +9,7 @@
     {
       "kind": "git",
       "repository": "https://github.com/ManiVaultStudio/mv-vcpkg-registry",
-      "baseline": "3d341d396c4eb22626b814bf83ce25aa2078f2eb",
+      "baseline": "7bb5bc5ce3c36c5925fef859e8c93d6c3f874667",
       "packages": ["biovault-bfloat16", "qt6", "freeimage", "hdf5", "hdilib", "kompute"]
     }
   ],
